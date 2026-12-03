@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comu Spider</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="authScreen" class="auth-screen">
+    <section class="auth-card">
+        <div class="brand-mark">🕸️</div>
+        <h1>Comu Spider</h1>
+        <p class="muted">Ton espace communautaire.</p>
+
+        <div class="auth-tabs">
+            <button id="showLogin" class="tab active" type="button">Connexion</button>
+            <button id="showRegister" class="tab" type="button">Créer un compte</button>
+        </div>
+
+        <form id="loginForm">
+            <label>Email</label>
+            <input id="loginEmail" type="email" placeholder="Ton email" required>
+            <label>Mot de passe</label>
+            <input id="loginPassword" type="password" placeholder="Ton mot de passe" required>
+            <button class="primary full" type="submit">Se connecter</button>
+        </form>
+
+        <form id="registerForm" class="hidden">
+            <label>Nom d'utilisateur</label>
+            <input id="registerName" type="text" placeholder="Nom d'utilisateur" required>
+            <label>Email</label>
+            <input id="registerEmail" type="email" placeholder="Ton email" required>
+            <label>Mot de passe</label>
+            <input id="registerPassword" type="password" placeholder="Mot de passe" required>
+            <p class="privacy-note">Toutes les informations de votre compte ne seront pas partagées publiquement.</p>
+            <button class="primary full" type="submit">Créer mon compte</button>
+        </form>
+
+        <p id="authMessage" class="message"></p>
+    </section>
+</div>
+
+<div id="app" class="app hidden">
+    <header class="topbar">
+        <button class="brand-button" data-page="feed" type="button">🕸️ Comu Spider</button>
+        <div class="top-actions">
+            <button id="newPostTop" class="primary" type="button">＋ Publier</button>
+            <button data-page="notifications" class="icon-button" type="button">
+                🔔 <span id="notificationDot" class="dot hidden"></span>
+            </button>
+            <button data-page="profile" class="avatar-button" id="topAvatar" type="button">?</button>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <button class="nav-button active" data-page="feed" type="button">⌂ <span>Accueil</span></button>
+            <button class="nav-button" data-page="explore" type="button">⌕ <span>Communauté</span></button>
+            <button class="nav-button" data-page="subscriptions" type="button">♧ <span>Abonnements</span></button>
+            <button class="nav-button" data-page="notifications" type="button">♢ <span>Notifications</span></button>
+            <button class="nav-button" data-page="profile" type="button">◉ <span>Mon profil</span></button>
+            <button class="nav-button" data-page="settings" type="button">⚙ <span>Paramètres</span></button>
+            <button id="logoutButton" class="nav-button logout" type="button">↪ <span>Déconnexion</span></button>
+        </aside>
+
+        <main class="main-content">
+            <section id="feedPage" class="page">
+                <p class="eyebrow">TON ESPACE</p>
+                <h2>Accueil</h2>
+                <div class="quick-post">
+                    <div id="quickAvatar" class="avatar">?</div>
+                    <button id="quickPostButton" class="quick-input" type="button">Quoi de neuf ?</button>
+                </div>
+                <div id="feedList" class="post-list"></div>
+            </section>
+
+            <section id="explorePage" class="page hidden">
+                <p class="eyebrow">DÉCOUVRIR</p>
+                <h2>Communauté</h2>
+                <div id="peopleList" class="people-list"></div>
+            </section>
+
+            <section id="subscriptionsPage" class="page hidden">
+                <p class="eyebrow">TON RÉSEAU</p>
+                <h2>Mes abonnements</h2>
+                <div id="subscriptionsList" class="people-list"></div>
+            </section>
+
+            <section id="notificationsPage" class="page hidden">
+                <p class="eyebrow">ACTIVITÉ</p>
+                <h2>Notifications</h2>
+                <div id="notificationsList" class="notification-list"></div>
+            </section>
+
+            <section id="profilePage" class="page">
+                <div id="profileContent"></div>
+            </section>
+
+            <section id="settingsPage" class="page hidden">
+                <p class="eyebrow">PERSONNALISATION</p>
+                <h2>Paramètres</h2>
+
+                <div class="settings-card">
+                    <h3>Paramètres du compte</h3>
+                    <div id="accountDetails"></div>
+                    <p class="muted small">Ton mot de passe reste masqué.</p>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Mode de couleur</h3>
+                    <div class="theme-buttons">
+                        <button class="secondary" data-theme="dark" type="button">🌙 Mode nuit</button>
+                        <button class="secondary" data-theme="light" type="button">☀️ Mode matin</button>
+                    </div>
+                    <label class="color-label" for="customColor">Mode palette – couleur personnalisée</label>
+                    <input id="customColor" type="color" value="#7957ff">
+                </div>
+
+                <div class="settings-card">
+                    <h3>Statistiques</h3>
+                    <div id="totalStats"></div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Tutoriel</h3>
+                    <p class="muted">Tu peux revoir le tutoriel de Comu Spider quand tu veux.</p>
+                    <button id="replayTutorial" class="primary" type="button">Revoir le tutoriel</button>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<dialog id="postDialog" class="modal">
+    <form id="postForm">
+        <div class="modal-heading">
+            <h2>Créer une publication</h2>
+            <button class="close-button" type="button" data-close="postDialog">×</button>
+        </div>
+        <label>Ton texte</label>
+        <textarea id="postText" rows="4" maxlength="3000" placeholder="Écris quelque chose..."></textarea>
+        <label>Ajouter une image</label>
+        <input id="postImage" type="file" accept="image/*">
+
+        <div id="pollBuilder" class="poll-builder">
+            <div class="row-between">
+                <h3>Sondage</h3>
+                <button id="addPollQuestion" class="secondary small-button" type="button">＋ Ajouter une question</button>
+            </div>
+            <p class="muted small">Maximum 10 questions. Chaque question peut avoir une image.</p>
+            <div id="pollQuestions"></div>
+        </div>
+
+        <div class="modal-actions">
+            <button id="togglePoll" class="secondary" type="button">＋ Ajouter un sondage</button>
+            <button class="primary" type="submit">Publier</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="commentsDialog" class="modal">
+    <div class="modal-heading">
+        <h2>Commentaires</h2>
+        <button class="close-button" type="button" data-close="commentsDialog">×</button>
+    </div>
+    <div id="commentsContent"></div>
+    <form id="commentForm" class="comment-form">
+        <input id="commentText" maxlength="1000" placeholder="Écrire un commentaire..." required>
+        <button class="primary" type="submit">Envoyer</button>
+    </form>
+</dialog>
+
+<dialog id="tutorialDialog" class="modal tutorial-modal">
+    <div id="tutorialContent"></div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+</body>
+</html>
